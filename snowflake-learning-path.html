@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Snowflake ラーニングパス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<style>
+/* Layout: a trail map. Hero with overall progress and the next stop, a step rail, then each numbered step as a section of topic cards. */
+:root{
+  --bg:#edf2f6; --surface:#ffffff; --surface-2:#f5f8fa; --ink:#0f1e2c; --muted:#566778; --line:#d3dde6;
+  --accent:#0a72a3; --accent-ink:#ffffff; --accent-soft:#d9ebf4;
+  --good:#1d7f55; --bad:#bd3a34; --mid:#a86d12;
+  --d-basic:#4f5d6e; --d-sec:#3a5fc0; --d-arch:#0d857b; --d-de:#a8680c; --d-perf:#a93659;
+  --snow0:#e1e8ee; --code-bg:#0f1e2c; --code-ink:#dbe8f2;
+  --f-display:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --f-body:"IBM Plex Sans JP","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r:12px;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a131b; --surface:#111d28; --surface-2:#152433; --ink:#e3ecf3; --muted:#93a5b6; --line:#25394b;
+  --accent:#4db3df; --accent-ink:#04121b; --accent-soft:#15344a;
+  --good:#4cc38a; --bad:#ef7a73; --mid:#e3b04b;
+  --d-basic:#a9b8c8; --d-sec:#88a7f2; --d-arch:#45c7b9; --d-de:#e3a945; --d-perf:#ea819e;
+  --snow0:#17283a; --code-bg:#06101a; --code-ink:#cfe0ee;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a131b; --surface:#111d28; --surface-2:#152433; --ink:#e3ecf3; --muted:#93a5b6; --line:#25394b;
+  --accent:#4db3df; --accent-ink:#04121b; --accent-soft:#15344a;
+  --good:#4cc38a; --bad:#ef7a73; --mid:#e3b04b;
+  --d-basic:#a9b8c8; --d-sec:#88a7f2; --d-arch:#45c7b9; --d-de:#e3a945; --d-perf:#ea819e;
+  --snow0:#17283a; --code-bg:#06101a; --code-ink:#cfe0ee;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+p{margin:0}
+p,li{text-wrap:pretty}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.label{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:500;line-height:1.3;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:1px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 28px 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.hero svg.crystal{position:absolute;right:-50px;bottom:-60px;width:260px;height:260px;opacity:.35;pointer-events:none}
+.hero h1{font-weight:900;font-size:clamp(30px,5vw,44px);letter-spacing:-.01em}
+.hero .intro{max-width:40em;margin-top:10px}
+.total{display:flex;align-items:baseline;gap:8px;margin-top:18px}
+.total .big{font-family:var(--f-display);font-weight:900;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--snow0);margin-top:10px}
+.stack i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.next{position:relative;align-self:start;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--surface-2);display:flex;flex-direction:column;gap:8px}
+.next .tt{font-weight:600;font-size:16px}
+
+/* step rail */
+.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.rail a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;min-width:0}
+.rail a:hover{border-color:var(--accent)}
+.rail .sn{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:600}
+.rail .st{font-size:13px;font-weight:600;line-height:1.4}
+.rail a.done{border-color:var(--good)}
+.rail a.done .sn{color:var(--good)}
+.mbar{height:5px;border-radius:999px;background:var(--snow0);overflow:hidden;margin-top:auto}
+.mbar i{display:block;height:100%;background:var(--accent)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* steps */
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;scroll-margin-top:16px}
+.step .badge{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:18px;position:sticky;top:16px}
+.step.complete .badge{border-color:var(--good);color:var(--good)}
+.step .shead{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.step h2{font-size:22px}
+.step .goal{max-width:none}
+.cards{display:flex;flex-direction:column;gap:10px}
+.topic{border:1px solid var(--line);border-left:4px solid var(--dc);border-radius:10px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.topic.st2{background:var(--surface-2)}
+.topic .head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.topic .tt{font-weight:600;font-size:15.5px}
+.topic.st2 .tt{color:var(--muted)}
+.levels{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.levels button{border:0;background:transparent;padding:4px 12px;font-size:13px;cursor:pointer}
+.levels button+button{border-left:1px solid var(--line)}
+.levels button[aria-pressed="true"]{background:var(--dc);color:var(--surface);font-weight:600}
+.topic details>summary{cursor:pointer;font-size:13.5px;color:var(--accent)}
+.topic .why{font-size:14px;margin-top:8px;max-width:48em}
+.topic ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;max-width:52em}
+.sub{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.code{position:relative;background:var(--code-bg);color:var(--code-ink);border-radius:8px;overflow-x:auto}
+.code pre{margin:0;padding:12px 14px;font:13px/1.6 var(--f-mono);white-space:pre}
+.code button{position:absolute;top:6px;right:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--code-ink);border-radius:6px;padding:2px 10px;font-size:12px;cursor:pointer}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.q .qt{font-weight:500;max-width:48em}
+.choice{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface-2);cursor:pointer;line-height:1.6;font-size:14px}
+.choice .k{font-family:var(--f-mono);font-weight:600;width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;background:var(--surface)}
+.choice[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.choice.ok{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.choice.ng{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.choice:disabled{cursor:default}
+.verdict{font-size:14px}
+.verdict b.ok{color:var(--good)} .verdict b.ng{color:var(--bad)}
+
+/* after */
+.after{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.after h2{grid-column:1/-1;font-size:20px}
+.after div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.after h3{font-size:15px}
+.empty{padding:14px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:20;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:900px){ .rail{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);padding:22px 18px}
+  .after{grid-template-columns:minmax(0,1fr)}
+  .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step{grid-template-columns:minmax(0,1fr);gap:8px}
+  .step .badge{position:static;width:40px;height:40px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="crystal" viewBox="-100 -100 200 200" aria-hidden="true">
+      <g stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round">
+        <g id="arm"><line x1="0" y1="0" x2="0" y2="-90"/><line x1="0" y1="-30" x2="-18" y2="-48"/><line x1="0" y1="-30" x2="18" y2="-48"/><line x1="0" y1="-58" x2="-14" y2="-72"/><line x1="0" y1="-58" x2="14" y2="-72"/></g>
+        <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+      </g>
+    </svg>
+    <div>
+      <div class="label">LEARNING PATH</div>
+      <h1 style="margin-top:6px">Snowflake ラーニングパス</h1>
+      <p class="intro">はじめてSnowflakeに触れる人が、基本操作から設計の考え方まで、順番に学ぶための道しるべです。7つのステップを上から進め、トピックごとに「学習中」「完了」をつけていきましょう。</p>
+      <div class="total"><span class="big" id="doneCount">0</span><span class="muted">/ <span class="num" id="allCount">0</span> トピック完了</span></div>
+      <div class="stack" aria-hidden="true"><i id="barDone" style="background:var(--good);width:0%"></i><i id="barDoing" style="background:var(--mid);width:0%"></i></div>
+      <div class="legend"><span><i class="dot" style="background:var(--good)"></i>完了 <b class="num" id="lgDone">0</b></span><span><i class="dot" style="background:var(--mid)"></i>学習中 <b class="num" id="lgDoing">0</b></span><span><i class="dot" style="background:var(--snow0);border:1px solid var(--line)"></i>未着手 <b class="num" id="lgTodo">0</b></span></div>
+      <p class="small muted" style="margin-top:14px">チェックはこのブラウザの中だけに保存されます。別の端末とは同期されず、ブラウザのデータを消すとチェックも消えます。</p>
+    </div>
+    <div class="next" id="next"></div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="ステップ一覧"></nav>
+
+  <div class="toolbar">
+    <label class="toggle" for="hideDone"><input type="checkbox" id="hideDone">完了したトピックを隠す</label>
+    <span class="small muted">トピック名の下の「内容を見る」で、要点・参考SQL・確認問題が開きます。</span>
+  </div>
+
+  <main id="steps" style="display:flex;flex-direction:column;gap:36px"></main>
+
+  <section class="after" aria-label="このパスを終えたら">
+    <h2>このパスを終えたら</h2>
+    <div>
+      <h3>資格で力試し</h3>
+      <p class="small">STEP 1〜5が身についたら、基礎の資格「SnowPro Core」を目指せます。STEP 6〜7まで進んだら、上位の「SnowPro Advanced」（Architectなど）が次の目標です。</p>
+      <a class="small" href="https://learn.snowflake.com/en/certifications/" target="_blank" rel="noopener">Snowflake認定資格の一覧</a>
+    </div>
+    <div>
+      <h3>手を動かして学ぶ</h3>
+      <p class="small">Snowflake Quickstartsには、テーマごとの手順書があります。手順に沿って手を動かしながら学べます。</p>
+      <a class="small" href="https://quickstarts.snowflake.com/" target="_blank" rel="noopener">Snowflake Quickstarts</a>
+    </div>
+    <div>
+      <h3>無料の公式講座</h3>
+      <p class="small">Snowflake公式の学習サイトでは、入門向けの講座を無料で受けられます。</p>
+      <a class="small" href="https://learn.snowflake.com/" target="_blank" rel="noopener">Snowflake University</a>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const D = "https://docs.snowflake.com/ja/";
+const CAT = {
+  basic:{name:"基礎",color:"var(--d-basic)"},
+  sec:{name:"セキュリティ",color:"var(--d-sec)"},
+  arch:{name:"アーキテクチャ",color:"var(--d-arch)"},
+  de:{name:"データエンジニアリング",color:"var(--d-de)"},
+  perf:{name:"パフォーマンス",color:"var(--d-perf)"}
+};
+const ADV_TOPICS = [
+ {id:"arch-layers",d:"arch",t:"3層アーキテクチャとマイクロパーティション",why:"全分野の前提です。Coreで覚えた内容を、設計の言葉で説明できるか確認します。",pts:["ストレージ／コンピュート（仮想ウェアハウス）／クラウドサービスの3層と、それぞれの課金","マイクロパーティションは圧縮前50〜500MBの不変ファイル。列ごとのmin/maxなどのメタデータでプルーニングされる","クラウドサービス層の課金は、日次でウェアハウス消費の10%を超えた分だけ"],doc:D+"user-guide/intro-key-concepts"},
+ {id:"sec-param",d:"sec",t:"パラメータの階層と優先順位",why:"「どのレベルの設定が効くか」は頻出の引っかけです。",pts:["アカウント → ユーザー → セッションの順に上書き（より具体的な方が優先）","オブジェクトパラメータはアカウント → DB → スキーマ → テーブルへ継承（例：DATA_RETENTION_TIME_IN_DAYS）","SHOW PARAMETERS IN ... で、どのレベルで設定された値かを確認できる","STATEMENT_TIMEOUT_IN_SECONDSはウェアハウスとセッションの両方にあり、小さい方が適用される"],doc:D+"sql-reference/parameters"},
+ {id:"sec-org",d:"sec",t:"Organizationsとマルチアカウント戦略",why:"アーキテクトとして「アカウントをどう分けるか」を問われます。",pts:["ORGADMINで組織内のアカウント作成・一覧・レプリケーション有効化を行う","環境（本番/開発）、リージョン、事業部、コンプライアンス要件がアカウントを分ける判断軸","アカウント識別子は <組織名>-<アカウント名> 形式が推奨","組織全体の使用量はORGANIZATION_USAGEスキーマで確認"],doc:D+"user-guide/organizations"},
+ {id:"sec-rbac",d:"sec",t:"RBACとロール階層",why:"セキュリティ分野の土台。ロール設計の問題は毎回出ると考えてください。",pts:["システムロール（ORGADMIN / ACCOUNTADMIN / SECURITYADMIN / USERADMIN / SYSADMIN / PUBLIC）の役割分担","カスタムロールはSYSADMINの配下に付与して階層をつなぐのが推奨","アクセスロール（権限の束）と機能ロール（職務）を分けて設計する","データベースロールでDB単位の権限を束ねる。共有（Share）にも使える"],doc:D+"user-guide/security-access-control-overview"},
+ {id:"sec-ownership",d:"sec",t:"所有権・Managed Access・Future Grants",why:"「誰がGRANTできるか」を正確に答えられるようにします。",pts:["オブジェクトの所有ロール（OWNERSHIP）は既定で他ロールに権限を付与できる","Managed accessスキーマでは、付与権限をスキーマ所有者とMANAGE GRANTS保持ロールに集約","FUTURE GRANTSで今後作成されるオブジェクトに自動付与（同じ種類ならスキーマレベルがDBレベルより優先）","セカンダリロール（USE SECONDARY ROLES ALL）で複数ロールの権限を合算して使える"],doc:D+"user-guide/security-access-control-configure"},
+ {id:"arch-dbdesign",d:"arch",t:"DB・スキーマ設計とテーブル種別",why:"コストと復旧要件からテーブル種別を選ぶ問題がよく出ます。",pts:["Permanent / Transient / Temporaryの違い（Fail-safeの有無、Time Travel日数、セッション終了で消えるか）","環境やデータドメインをDBで分けるか、スキーマで分けるかの判断","オブジェクト階層：組織 > アカウント > DB > スキーマ > テーブル等","Transient DBの中に作ったテーブルはすべてTransientになる"],doc:D+"user-guide/tables-temp-transient"},
+ {id:"arch-tt",d:"arch",t:"Time Travel・Fail-safeとストレージコスト",why:"復旧手段とその費用をセットで覚えるトピックです。",pts:["Time Travel：Standardは最大1日、Enterprise以上は最大90日","Fail-safe：Time Travel終了後の7日間。復旧はSnowflakeサポート経由のみで、ユーザーは参照できない","UNDROP、AT/BEFORE句、CLONEとの組み合わせ","更新が多い大きなテーブルはTime Travel/Fail-safe分のストレージが膨らむ → Transientを検討"],doc:D+"user-guide/data-time-travel"},
+ {id:"arch-clone",d:"arch",t:"ゼロコピークローンと開発ライフサイクル",why:"環境戦略とCI/CDの問題で必ず登場します。",pts:["クローン直後は追加ストレージなし。変更されたマイクロパーティション分だけ課金","DB/スキーマ単位のクローンで開発・テスト環境をすぐ用意できる","AT/BEFOREと組み合わせて過去時点をクローンできる","Git連携、schemachange、Terraformなどを使ったCI/CD"],doc:D+"user-guide/object-clone"},
+ {id:"de-copy",d:"de",t:"COPY INTOによるバルクロード",why:"ロード設計の基本です。数値（ファイルサイズ、保持日数）も問われます。",pts:["推奨ファイルサイズは圧縮後100〜250MB。大きすぎるファイルは分割、小さすぎるファイルはまとめる","ロードメタデータを64日間保持し、ロード済みファイルはスキップ（FORCE=TRUEで再ロード）","ON_ERROR（CONTINUE / SKIP_FILE / ABORT_STATEMENT）とVALIDATION_MODE","ロード時の簡単な変換（列の並べ替え、キャスト、列の省略）"],doc:D+"user-guide/data-load-considerations"},
+ {id:"de-pipe",d:"de",t:"Snowpipe・Snowpipe Streaming・Kafka",why:"取り込み方式の選択は「シナリオ → 最適解」形式で出ます。",pts:["Snowpipe：クラウドのイベント通知（auto-ingest）かREST APIでファイル到着をトリガー。サーバーレス課金","Snowpipeのロード履歴は14日間保持","Snowpipe Streaming：ファイルを介さず行単位で低レイテンシに取り込む","Kafkaコネクタは Snowpipe と Snowpipe Streaming の両方のモードを持つ"],doc:D+"user-guide/data-load-snowpipe-intro"},
+ {id:"de-semi",d:"de",t:"半構造化データ",why:"JSONなどの扱い方と、性能面の注意点を押さえます。",pts:["VARIANT / OBJECT / ARRAY型","LATERAL FLATTENで配列を行に展開する","パス記法（col:a.b[0]::string）とキャスト","よく検索するキーは通常の列として切り出すとプルーニングが効きやすい"],doc:D+"user-guide/semistructured-intro"},
+ {id:"de-schema",d:"de",t:"スキーマ検出と進化",why:"ソース側の列追加への対応方法として出題されます。",pts:["INFER_SCHEMAでステージ上のファイル（Parquet/Avro/ORC/CSV/JSON）から列定義を検出","CREATE TABLE ... USING TEMPLATE でテーブルを自動作成","ENABLE_SCHEMA_EVOLUTION=TRUE で新しい列を自動追加","MATCH_BY_COLUMN_NAME で列名に合わせてロード"],doc:D+"user-guide/data-load-schema-evolution"},
+ {id:"de-unload",d:"de",t:"データのアンロード",why:"出力先・ファイル分割のオプションを押さえます。",pts:["COPY INTO @stage でテーブルやクエリ結果をファイルに出力","PARTITION BYでパスを分割。MAX_FILE_SIZE と SINGLE=TRUE","外部ステージへの出力はストレージ統合を使う","共有（Data Sharing）で済むならアンロードは不要という判断も重要"],doc:D+"user-guide/data-unload-overview"},
+ {id:"perf-wh",d:"perf",t:"ウェアハウスのサイズとクレジット",why:"「スケールアップか、スケールアウトか」は最頻出の判断問題です。",pts:["サイズを1段上げるとクレジット/時は2倍（XS=1, S=2, M=4, L=8 …）","スケールアップ＝複雑なクエリ・スピル対策、スケールアウト＝同時実行対策","課金は秒単位（起動・再開ごとに最低60秒）","AUTO_SUSPEND / AUTO_RESUME と、キャッシュが失われることのトレードオフ"],doc:D+"user-guide/warehouses-overview"},
+ {id:"perf-mcw",d:"perf",t:"マルチクラスターウェアハウス",why:"スケーリングポリシーの違いがそのまま問題になります。",pts:["最大化モード（最小数＝最大数）とオートスケールモード","Standardポリシー：キューが発生したらすぐ追加／Economyポリシー：約6分間稼働させられる負荷があるときだけ追加","Enterprise Edition以上で利用可能","同時実行（キューイング）には有効だが、1本の遅いクエリは速くならない"],doc:D+"user-guide/warehouses-multicluster"},
+ {id:"perf-cache",d:"perf",t:"3つのキャッシュ",why:"どのキャッシュがいつ消えるかを区別できれば得点源になります。",pts:["結果キャッシュ：24時間保持。再利用されるたびに延長（最大31日）。ウェアハウス不要","ウェアハウス（ローカルディスク）キャッシュ：サスペンドすると失われることがある","メタデータ：COUNT(*)やMIN/MAXはウェアハウスなしで答えられる場合がある","USE_CACHED_RESULT パラメータで結果キャッシュの利用を制御"],doc:D+"user-guide/querying-persisted-results"},
+ {id:"perf-profile",d:"perf",t:"Query Profileとボトルネック分析",why:"症状から原因と対策を選ぶ問題に直結します。",pts:["ローカル/リモートへのスピル → ウェアハウスの拡大か、処理するデータ量を減らす","プルーニングの効き（Partitions scanned / Partitions total）","行数が急増する結合（exploding join）、キュー待ち（QUEUED_OVERLOAD_TIME）","STATEMENT_TIMEOUT_IN_SECONDS / STATEMENT_QUEUED_TIMEOUT_IN_SECONDS"],doc:D+"user-guide/ui-query-profile"},
+ {id:"perf-cluster",d:"perf",t:"マイクロパーティションとクラスタリング",why:"クラスタリングキーを「いつ・どの列に」設定するかが問われます。",pts:["クラスタリング深度（SYSTEM$CLUSTERING_INFORMATION）で状態を確認","クラスタリングキーは数TB規模の大きなテーブルで、フィルタや結合によく使う列に設定","カーディナリティが極端に高い列は式で粒度を下げる（例：TO_DATE(ts)）","自動クラスタリングはサーバーレスでクレジットを消費する"],doc:D+"user-guide/tables-clustering-keys"},
+ {id:"perf-sos",d:"perf",t:"検索最適化サービス",why:"クラスタリングとの使い分けが頻出です。",pts:["大きなテーブルから少数の行を返すポイントルックアップ向け","等価検索・IN、部分文字列/正規表現、VARIANT、地理空間に対応","ON句で対象列と方式を指定できる。ストレージと保守のコストがかかる","Enterprise Edition以上"],doc:D+"user-guide/search-optimization-service"},
+ {id:"perf-qas",d:"perf",t:"QASとSnowpark最適化ウェアハウス",why:"新しめの機能ですが、性能チューニングの選択肢として出ます。",pts:["Query Acceleration Service：大きなスキャンと選択的なフィルタを含む外れ値クエリの一部をサーバーレスで処理（Enterprise以上）","QUERY_ACCELERATION_MAX_SCALE_FACTOR で上限を設定","SYSTEM$ESTIMATE_QUERY_ACCELERATION で効果を見積もる","Snowpark最適化ウェアハウス：ノードあたりのメモリが大きく、ML学習などに向く"],doc:D+"user-guide/query-acceleration-service"},
+ {id:"de-stream",d:"de",t:"Streams（変更データキャプチャ）",why:"Streams + Tasksのパイプラインは定番の出題パターンです。",pts:["標準 / 追記専用（append-only）/ 挿入専用（insert-only：外部テーブル・Iceberg用）","DMLで消費したときにオフセットが進む（SELECTだけでは進まない）","METADATA$ACTION / METADATA$ISUPDATE / METADATA$ROW_ID","保持期間内に消費しないとstaleになる（MAX_DATA_EXTENSION_TIME_IN_DAYSで延長）"],doc:D+"user-guide/streams-intro"},
+ {id:"de-task",d:"de",t:"Tasksとタスクグラフ",why:"スケジュールと依存関係、実行権限が問われます。",pts:["スケジュール（CRON / 間隔）を持つのはルートタスクだけ。子タスクはAFTERで依存","ユーザー管理ウェアハウスとサーバーレスタスクの違い","WHEN SYSTEM$STREAM_HAS_DATA() で無駄な実行を避ける","ファイナライザータスク、所有ロールとEXECUTE TASK権限"],doc:D+"user-guide/tasks-intro"},
+ {id:"de-dt",d:"de",t:"Dynamic Tables",why:"Streams + Tasksとの使い分けが問われる新しい定番です。",pts:["クエリを宣言するだけでパイプラインができる。TARGET_LAGで鮮度を指定","増分（INCREMENTAL）/ 完全（FULL）リフレッシュモード","TARGET_LAG = DOWNSTREAM で下流の要求に合わせる","手続き的な制御が必要ならStreams + Tasks、宣言的に済むならDynamic Tables"],doc:D+"user-guide/dynamic-tables-intro"},
+ {id:"de-views",d:"de",t:"ビュー・マテリアライズドビュー・セキュアビュー",why:"それぞれの制約と向いている用途を区別します。",pts:["セキュアビューは定義を隠し、オプティマイザ経由の情報漏えいを防ぐ（共有で必須）","マテリアライズドビュー：参照できるのは単一テーブルのみで結合は不可。Enterprise以上。バックグラウンド保守のコストあり","MVが向くのは、同じ集計やフィルタを高頻度に繰り返すケース","Dynamic Tableとの比較（結合を含む変換ならDynamic Table）"],doc:D+"user-guide/views-materialized"},
+ {id:"de-dev",d:"de",t:"Snowpark・UDF・プロシージャ・接続手段",why:"開発手段の選択肢を整理しておきます。",pts:["Snowpark（Python/Java/Scala）でDataFrame処理をSnowflake内で実行","UDF / UDTF / ストアドプロシージャ（呼び出し元の権限 vs 所有者の権限）","外部関数と外部アクセス統合（External Access Integration）","コネクタ/ドライバ（JDBC、ODBC、Python等）とSQL API"],doc:D+"developer-guide/snowpark/index"},
+ {id:"sec-auth",d:"sec",t:"認証：SSO・SCIM・OAuth・キーペア",why:"IdP連携の構成問題が出ます。用語の違いを明確にします。",pts:["SAML 2.0によるフェデレーション認証（SSO）","SCIMでIdP（Okta、Microsoft Entra ID）からユーザーとロールを自動プロビジョニング","Snowflake OAuth と External OAuth の違い","サービス用ユーザーはキーペア認証。認証ポリシーで使える認証方式を制限。MFAの強制"],doc:D+"user-guide/admin-security-fed-auth-overview"},
+ {id:"sec-integ",d:"sec",t:"ストレージ統合とIAM信頼関係",why:"外部ステージを安全に作る手順そのものが問われます。",pts:["CREATE STORAGE INTEGRATION で、ステージに認証情報を直接書かない","DESC INTEGRATION で得たIAMユーザーARNとExternal IDを、IAMロールの信頼ポリシーに設定","STORAGE_ALLOWED_LOCATIONS / STORAGE_BLOCKED_LOCATIONS で参照先を制限","作成にはACCOUNTADMIN、またはCREATE INTEGRATION権限が必要"],doc:D+"sql-reference/sql/create-storage-integration"},
+ {id:"sec-net",d:"sec",t:"ネットワークポリシーとPrivateLink",why:"ネットワーク制御の優先順位とエディション要件を覚えます。",pts:["ネットワークポリシーでIPの許可/拒否（ネットワークルールで管理するのが新しい方式）","ユーザーに設定したポリシーは、アカウントに設定したポリシーより優先","AWS PrivateLink / Azure Private Link / Google Cloud Private Service ConnectはBusiness Critical以上","外部アクセス統合でUDFなどからの外向き通信を制御"],doc:D+"user-guide/network-policies"},
+ {id:"sec-enc",d:"sec",t:"暗号化とTri-Secret Secure",why:"鍵管理とエディションの組み合わせが問われます。",pts:["すべてのデータは常にAES-256で暗号化され、階層型の鍵モデルで管理","鍵は30日ごとに自動ローテーション。定期的な再暗号化（rekeying）はEnterprise以上","Tri-Secret Secure：顧客管理鍵とSnowflake管理鍵から作る複合マスターキー（Business Critical以上）","顧客が鍵を無効化すると、Snowflakeもデータを読めなくなる"],doc:D+"user-guide/security-encryption-manage"},
+ {id:"sec-edition",d:"sec",t:"エディションとコンプライアンス",why:"「この要件ならどのエディションか」を即答できるようにします。",pts:["Standard：基本機能。Time Travelは最大1日","Enterprise：マルチクラスター、Time Travel最大90日、マスキング/行アクセスポリシー、MV、検索最適化、QAS","Business Critical：HIPAA・PCI DSS対応、Tri-Secret Secure、PrivateLink、フェイルオーバー/フェイルバック","Virtual Private Snowflake（VPS）：他のアカウントと完全に分離された環境"],doc:D+"user-guide/intro-editions"},
+ {id:"sec-policy",d:"sec",t:"マスキングポリシーと行アクセスポリシー",why:"ガバナンス設計の中心。評価順序まで問われます。",pts:["マスキングポリシー：CURRENT_ROLE()やIS_ROLE_IN_SESSION()で表示を出し分ける","条件付きマスキングで、同じ行の別の列の値を判定に使える","行アクセスポリシーはマッピングテーブルで行を絞り込む。マスキングポリシーより先に評価される","ポリシー管理を中央集権にするか分散にするかの設計"],doc:D+"user-guide/security-column-ddm-intro"},
+ {id:"sec-tag",d:"sec",t:"オブジェクトタグとガバナンス",why:"大規模環境でポリシーを効率よく適用する方法として出ます。",pts:["タグで機密区分やコストセンターを付与。上位オブジェクトから継承される","タグベースマスキング：タグにポリシーを割り当て、タグ付きの列に自動適用","ACCESS_HISTORYで誰がどの列を読んだかを監査（Enterprise以上）","データ分類（SYSTEM$CLASSIFY）で機密列を検出"],doc:D+"user-guide/object-tagging"},
+ {id:"arch-share",d:"arch",t:"Secure Data Sharing",why:"アーキテクチャ分野で最も出題が多いトピックの一つです。",pts:["データはコピーされず、コンシューマーは自分のウェアハウスで参照（計算費用はコンシューマー負担）","共有できるのはテーブル、セキュアビュー、セキュアUDFなど。通常のビューは共有できない","Snowflakeアカウントを持たない相手にはリーダーアカウント（費用はプロバイダー負担）","別リージョン/別クラウドの相手にはレプリケーション、またはリスティングの自動フルフィルメント","受け取った共有データをさらに共有することはできない"],doc:D+"user-guide/data-sharing-intro"},
+ {id:"arch-market",d:"arch",t:"Marketplace・リスティング・Data Clean Rooms",why:"共有の発展形。どの仕組みを選ぶかが問われます。",pts:["プライベートリスティングと公開Marketplaceリスティング","Cross-Cloud Auto-Fulfillmentで他リージョンへ自動的に複製","Data Clean Roomsで生データを見せずに共同分析","Data Exchange：招待制の共有ハブ"],doc:D+"collaboration/collaboration-listings-about"},
+ {id:"arch-repl",d:"arch",t:"レプリケーションとフェイルオーバー",why:"事業継続（DR）設計の問題は配点が大きめです。",pts:["レプリケーショングループ：DBとアカウントオブジェクト（ユーザー、ロール、ウェアハウス等）を複製","フェイルオーバーグループでセカンダリを昇格させる（Business Critical以上）","クライアントリダイレクト：接続URLの向き先を切り替えて、アプリの接続先を変える","レプリケーションのコストはデータ転送料と計算費用"],doc:D+"user-guide/account-replication-intro"},
+ {id:"arch-model",d:"arch",t:"データモデリングと制約",why:"モデリング手法と、Snowflakeでの制約の扱いを押さえます。",pts:["スタースキーマ／スノーフレークスキーマ／Data Vault 2.0（Hub・Link・Satellite）の使い分け","強制されるのはNOT NULLだけ。PK/UNIQUE/FKは強制されないが、BIツールやRELY指定で最適化に使われる","ハイブリッドテーブルではPK・FK・UNIQUEが強制される"],doc:D+"sql-reference/constraints-overview"},
+ {id:"arch-lake",d:"arch",t:"Icebergテーブルとレイクハウス",why:"オープンフォーマット連携は最近の出題範囲です。",pts:["Snowflakeをカタログにする場合と、外部カタログ（AWS Glue、Snowflake Open Catalog等）を使う場合","外部ボリューム（EXTERNAL VOLUME）でクラウドストレージを指定","外部テーブル：データはステージに置いたまま。メタデータの更新が必要","複数のエンジンから同じデータを読めるのがオープンフォーマットの利点"],doc:D+"user-guide/tables-iceberg"},
+ {id:"arch-apps",d:"arch",t:"AI/MLとアプリ：Cortex・SPCS・Native Apps",why:"範囲は広いので、各サービスの役割を説明できれば十分です。",pts:["Cortex AI関数（COMPLETE、SUMMARIZE等）とCortex Search / Cortex Analyst","Snowpark Container Servicesでコンテナを実行（コンピュートプール）","Native App Frameworkでアプリを配布（Marketplace経由も可）","Streamlit in SnowflakeでUIを構築"],doc:D+"developer-guide/native-apps/native-apps-about"},
+ {id:"perf-monitor",d:"perf",t:"コスト管理と監視",why:"コスト統制の仕組みの対象範囲がよく問われます。",pts:["リソースモニター：ウェアハウスのクレジットを監視し、通知やサスペンドを行う（作成はACCOUNTADMIN）","サーバーレス機能はリソースモニターの対象外 → Budgetsで管理","ACCOUNT_USAGEビュー（遅延あり、1年保持）とINFORMATION_SCHEMA（遅延なし、保持は短期間）","アラート（CREATE ALERT）とイベントテーブルによる監視"],doc:D+"user-guide/resource-monitors"}
+];
+const ADV_QUIZ = [
+ {id:"b01",topic:"perf-cache",q:"永続化されたクエリ結果（結果キャッシュ）について正しい説明はどれか。",choices:["結果は24時間保持され、再利用されるたびに保持期間が延長される（最大31日）","結果キャッシュを使うには、稼働中のウェアハウスが必要","結果キャッシュはウェアハウスごとに分かれており、別のウェアハウスからは使えない","CURRENT_TIMESTAMP()を含むクエリも、条件を満たせば再利用される"],answer:[0],explain:"結果キャッシュはクラウドサービス層にあるため、ウェアハウスなしで返せます。CURRENT_TIMESTAMP()のような実行時に評価される関数を含むクエリは再利用されません。"},
+ {id:"b02",topic:"perf-mcw",q:"マルチクラスターウェアハウスで、クレジット節約を優先したい。追加クラスターは、約6分間稼働させ続けられる負荷が見込めるときだけ起動したい。どのスケーリングポリシーを設定するか。",choices:["Standard","Economy","Maximized","AUTO_SUSPEND = 60"],answer:[1],explain:"Economyはキューを許容し、追加クラスターを約6分間稼働させられる負荷があると判断したときだけ起動します。Standardはキューが発生した時点ですぐ追加します。Maximizedはポリシーではなく、最小数＝最大数で動かすモードです。"},
+ {id:"b03",topic:"perf-wh",q:"夜間に実行される1本の複雑な集計クエリが遅く、Query Profileではリモートストレージへの大量のスピルが見られる。最も効果的な対処はどれか。",choices:["ウェアハウスのサイズを上げる","マルチクラスターウェアハウスの最大クラスター数を増やす","AUTO_SUSPENDの時間を短くする","USE_CACHED_RESULTをFALSEにする"],answer:[0],explain:"スピルはメモリとローカルディスクが足りないサインです。1本のクエリを速くするにはスケールアップ（サイズ拡大）が有効です。クラスター数を増やすスケールアウトは同時実行の対策です。"},
+ {id:"b04",topic:"perf-cluster",q:"クラスタリングキーの選び方として推奨されるものを2つ選べ。",choices:["フィルタや結合の条件によく使われる列を選ぶ","ナノ秒単位のタイムスタンプ列を、そのままキーにする","クエリ性能が落ちている数TB規模の大きなテーブルで検討する","すべてのテーブルに設定しておく"],answer:[0,2],explain:"カーディナリティが極端に高い列は、TO_DATE(ts)のような式で粒度を下げて使います。自動クラスタリングはクレジットを消費するため、効果が見込める大きなテーブルに絞ります。"},
+ {id:"b05",topic:"perf-sos",q:"検索最適化サービスが最も効果を発揮するクエリはどれか。",choices:["数十億行のテーブルから、IDの等価条件で数行だけを取り出すクエリ","全行を対象にした売上の合計","数千行しかない小さなテーブルへのクエリ","全件をORDER BYして出力するクエリ"],answer:[0],explain:"検索最適化サービスは、大きなテーブルから少数の行を返すポイントルックアップに向いています。全件の集計やソートには効きません。"},
+ {id:"b06",topic:"perf-qas",q:"Query Acceleration Service（QAS）の説明として正しいものはどれか。",choices:["大きなスキャンと選択的なフィルタを含むクエリの一部をサーバーレスの計算資源に任せ、外れ値クエリを速くする","ウェアハウスで同時に実行できるクエリの数を増やす","結果キャッシュの保持期間を延ばす","Standard Editionで使える"],answer:[0],explain:"QASはEnterprise Edition以上の機能で、QUERY_ACCELERATION_MAX_SCALE_FACTORで使う量の上限を決めます。同時実行の対策はマルチクラスターウェアハウスです。"},
+ {id:"b07",topic:"perf-profile",q:"Query Profileで「Bytes spilled to remote storage」が大きい。原因と対処の組み合わせとして最も適切なものはどれか。",choices:["メモリとローカルディスクに収まらない → ウェアハウスを大きくするか、処理するデータ量を減らす","ネットワークが遅い → PrivateLinkを導入する","結果キャッシュが効いていない → USE_CACHED_RESULTをTRUEにする","同時実行が多い → クラスター数を増やす"],answer:[0],explain:"リモートへのスピルは処理中のデータが大きすぎるときに起こります。サイズを上げる、フィルタやプルーニングで処理量を減らす、が定石です。"},
+ {id:"b08",topic:"perf-monitor",q:"リソースモニターについて正しい説明はどれか。",choices:["ウェアハウスのクレジット使用量を監視し、しきい値で通知やサスペンドができる","Snowpipeや自動クラスタリングなどサーバーレス機能のクレジットも止められる","ユーザー単位でクレジット上限を設定できる","SYSADMINロールで作成できる"],answer:[0],explain:"リソースモニターが制御できるのはウェアハウスだけで、作成はACCOUNTADMINが行います。サーバーレス機能の費用管理にはBudgetsを使います。"},
+ {id:"b09",topic:"perf-cache",q:"ウェアハウスがAUTO_SUSPENDでサスペンドされたときに失われる可能性があるのはどれか。",choices:["ウェアハウスのローカルディスクキャッシュ","結果キャッシュ","メタデータキャッシュ","Time Travelのデータ"],answer:[0],explain:"ローカルディスクキャッシュはウェアハウスの計算ノードにあるため、サスペンドで失われることがあります。結果キャッシュとメタデータはクラウドサービス層にあります。"},
+ {id:"b10",topic:"sec-param",q:"あるパラメータがアカウント、ユーザー、セッションのすべてのレベルで設定されている。実際に適用されるのはどれか。",choices:["セッションレベルの値","ユーザーレベルの値","アカウントレベルの値","最も大きい値"],answer:[0],explain:"より具体的なレベルが優先されるため、セッション → ユーザー → アカウントの順に効きます。"},
+ {id:"b11",topic:"sec-rbac",q:"Snowflakeが推奨するロール階層の設計として正しいものはどれか。",choices:["カスタムロールは最終的にSYSADMINに付与して階層をつなぐ","日常業務のデフォルトロールをACCOUNTADMINにする","カスタムロールをPUBLICに付与して全員が使えるようにする","オブジェクトはSECURITYADMINで作成し所有させる"],answer:[0],explain:"カスタムロールをSYSADMINにつなぐと、SYSADMINが全オブジェクトを管理できます。ACCOUNTADMINは限られた人だけが必要なときに使います。"},
+ {id:"b12",topic:"sec-ownership",q:"Managed accessスキーマの特徴として正しいものはどれか。",choices:["スキーマ内オブジェクトの権限付与を、スキーマ所有者とMANAGE GRANTS権限を持つロールに集約できる","オブジェクトの所有者が自由に他ロールへ権限を付与できる","スキーマ内の列に自動でマスキングが適用される","スキーマ内のオブジェクトが読み取り専用になる"],answer:[0],explain:"通常のスキーマではオブジェクトの所有者が権限を付与できますが、Managed accessスキーマでは付与の権限が集約され、統制を効かせやすくなります。"},
+ {id:"b13",topic:"sec-policy",q:"同じテーブルに行アクセスポリシーとマスキングポリシーが設定されている。正しい説明はどれか。",choices:["行アクセスポリシーが先に評価され、その後に残った行へマスキングポリシーが適用される","マスキングポリシーが先に評価される","1つのテーブルに両方を設定することはできない","後から設定した方だけが有効になる"],answer:[0],explain:"行アクセスポリシーで見える行が決まってから、マスキングポリシーで列の値が出し分けられます。"},
+ {id:"b14",topic:"sec-tag",q:"タグベースマスキングの利点として最も適切なものはどれか。",choices:["タグにマスキングポリシーを割り当てると、そのタグが付いた列に自動で適用され、列が増えても管理しやすい","タグを付けるとデータが自動で暗号化される","マスキングポリシーを書かずに値を隠せる","タグ付きの列はTime Travelの対象外になる"],answer:[0],explain:"列ごとにポリシーを設定する代わりに、タグ単位で一括管理できるのが利点です。"},
+ {id:"b15",topic:"sec-enc",q:"Tri-Secret Secureについて正しい説明はどれか。",choices:["顧客がクラウドのKMSで管理する鍵とSnowflakeが管理する鍵を組み合わせた複合マスターキーで、Business Critical以上が必要","Standard Editionで利用できる","有効にすると鍵の自動ローテーションが止まる","顧客の鍵だけでデータを暗号化する"],answer:[0],explain:"Tri-Secret SecureはBusiness Critical以上の機能です。顧客が鍵を無効化すると、データは誰も読めなくなります。"},
+ {id:"b16",topic:"sec-enc",q:"Snowflakeの暗号化鍵管理について正しいものを2つ選べ。",choices:["階層型の鍵モデルを使い、アクティブな鍵は30日ごとに自動でローテーションされる","定期的な再暗号化（rekeying）を有効にすると、1年以上前の鍵で暗号化されたデータが新しい鍵で再暗号化される（Enterprise以上）","アカウント管理者は暗号化を無効にできる","すべての鍵を顧客が管理する必要がある"],answer:[0,1],explain:"暗号化は常に有効で、無効にはできません。ローテーションは自動、再暗号化はEnterprise以上のオプションです。"},
+ {id:"b17",topic:"sec-net",q:"アカウントとユーザーの両方にネットワークポリシーが設定されている。そのユーザーのログインに適用されるのはどれか。",choices:["ユーザーに設定されたポリシー","アカウントに設定されたポリシー","両方の許可リストの和集合","両方の許可リストの共通部分"],answer:[0],explain:"より具体的な、ユーザーレベルのネットワークポリシーが優先されます。"},
+ {id:"b18",topic:"sec-net",q:"AWS PrivateLinkでSnowflakeに接続するために必要な最低のエディションはどれか。",choices:["Standard","Enterprise","Business Critical","どのエディションでも追加料金なしで可"],answer:[2],explain:"PrivateLinkなどのプライベート接続はBusiness Critical以上で利用できます。"},
+ {id:"b19",topic:"sec-auth",q:"SCIMの用途として正しいものはどれか。",choices:["IdP（OktaやMicrosoft Entra ID）からSnowflakeのユーザーとロールを自動でプロビジョニングする","SAMLでシングルサインオンする","多要素認証を強制する","キーペア認証の鍵をローテーションする"],answer:[0],explain:"SCIMはユーザーとロールのライフサイクル管理の仕組みです。ログインそのもの（SSO）はSAMLやOAuthが担います。"},
+ {id:"b20",topic:"sec-integ",q:"S3の外部ステージに、認証情報をステージ定義へ書かずに安全にアクセスしたい。推奨される方法はどれか。",choices:["ストレージ統合を作成し、DESC INTEGRATIONで得たIAMユーザーARNとExternal IDをIAMロールの信頼ポリシーに設定する","ステージ作成時にAWSのアクセスキーを指定する","S3バケットを公開設定にする","SnowpipeのREST APIを使う"],answer:[0],explain:"ストレージ統合を使うと、資格情報をSnowflakeのオブジェクトに保存せず、IAMロールの引き受けでアクセスできます。"},
+ {id:"b21",topic:"sec-org",q:"ORGADMINロールでできることとして正しいものはどれか。",choices:["組織内のアカウントを作成・一覧表示し、アカウントのレプリケーションを有効にする","組織内の別アカウントのテーブルを直接クエリする","すべてのアカウントのユーザーのパスワードをリセットする","別アカウントのウェアハウスを停止する"],answer:[0],explain:"ORGADMINは組織レベルの管理（アカウントの作成、一覧、レプリケーション設定、組織の使用量確認）を担当します。各アカウント内のデータにはアクセスできません。"},
+ {id:"b22",topic:"sec-edition",q:"Enterprise Edition以上で使える機能を2つ選べ。",choices:["マルチクラスターウェアハウス","最大90日のTime Travel","Tri-Secret Secure","ゼロコピークローン"],answer:[0,1],explain:"Tri-Secret SecureはBusiness Critical以上、ゼロコピークローンはStandardでも使えます。"},
+ {id:"b23",topic:"arch-dbdesign",q:"ETLの中間データを保存したい。セッション終了後も残す必要があるが、Fail-safeのストレージ費用は避けたい。適切なテーブル種別はどれか。",choices:["Transient","Temporary","Permanent","External"],answer:[0],explain:"TransientテーブルはFail-safeがなく、Time Travelも最大1日です。Temporaryテーブルはセッション終了で消えます。"},
+ {id:"b24",topic:"arch-tt",q:"Fail-safeについて正しい説明はどれか。",choices:["Time Travel終了後の7日間で、データの復旧はSnowflakeサポート経由でのみ行える","ユーザーはAT句でFail-safe中のデータを参照できる","Transientテーブルにも7日間のFail-safeがある","Fail-safeの期間はパラメータで変更できる"],answer:[0],explain:"Fail-safeは災害時のための最後の手段で、ユーザーは直接参照できません。PermanentテーブルにだけFail-safeがあります。"},
+ {id:"b25",topic:"arch-clone",q:"ゼロコピークローンについて正しいものを2つ選べ。",choices:["クローン直後は追加のストレージ費用がかからず、変更した部分だけ課金される","Time TravelのAT/BEFOREと組み合わせて、過去時点のクローンを作れる","クローンするとデータが物理的にコピーされる","Standard Editionではクローンできない"],answer:[0,1],explain:"クローンはメタデータの操作で、元のマイクロパーティションを共有します。Standard Editionでも使えます。"},
+ {id:"b26",topic:"arch-share",q:"Secure Data Sharingの説明として正しいものはどれか。",choices:["データはコピーされず、コンシューマーは自分のウェアハウスでクエリする（計算費用はコンシューマー負担）","コンシューマーは共有されたテーブルを更新できる","コンシューマーのクエリ費用はプロバイダーが負担する","コンシューマーは受け取ったデータをさらに別のアカウントへ共有できる"],answer:[0],explain:"共有されたデータは読み取り専用で、再共有はできません。リーダーアカウントの場合だけ、計算費用をプロバイダーが負担します。"},
+ {id:"b27",topic:"arch-share",q:"Snowflakeアカウントを持っていない取引先にデータを提供したい。最も適切な方法はどれか。",choices:["リーダーアカウントを作成して共有する（計算費用はプロバイダー負担）","取引先にプロバイダーのアカウントのユーザーを発行する","データを毎日CSVにアンロードしてメールで送る","Marketplaceの公開リスティングにしか公開できない"],answer:[0],explain:"リーダーアカウントはプロバイダーが作成・管理するアカウントで、Snowflakeの契約がない相手にも共有できます。"},
+ {id:"b28",topic:"arch-share",q:"プロバイダーと別のリージョンにあるコンシューマーにデータを共有したい。正しい方法はどれか。",choices:["データベースをコンシューマーのリージョンのアカウントへレプリケートしてから共有する、またはリスティングのクロスクラウド自動フルフィルメントを使う","同じ組織なら、そのまま直接共有できる","リージョンをまたぐ共有はできない","外部テーブルにすれば直接共有できる"],answer:[0],explain:"直接共有は同じリージョン内だけです。別のリージョンやクラウドへは、レプリケーションかリスティングの自動フルフィルメントを使います。"},
+ {id:"b29",topic:"arch-repl",q:"フェイルオーバーグループを使って、アカウントオブジェクトを含むフェイルオーバーを構成したい。必要な最低エディションはどれか。",choices:["Standard","Enterprise","Business Critical","Virtual Private Snowflakeのみ"],answer:[2],explain:"データベースのレプリケーションは全エディションで使えますが、フェイルオーバー/フェイルバックにはBusiness Critical以上が必要です。"},
+ {id:"b30",topic:"arch-repl",q:"クライアントリダイレクトの目的はどれか。",choices:["接続URLを使い、フェイルオーバー時にアプリやBIツールの接続先を別アカウントに切り替える","クエリを別のウェアハウスに振り分ける","共有のコンシューマーを別のリージョンに誘導する","認証をIdPへ転送する"],answer:[0],explain:"クライアントは接続URLに接続し、障害時にはその接続先をセカンダリのアカウントへ切り替えます。"},
+ {id:"b31",topic:"arch-model",q:"Snowflakeの標準テーブルにおける制約について正しい説明はどれか。",choices:["強制されるのはNOT NULLだけで、PK・UNIQUE・FKは強制されないが、メタデータとして定義でき、RELYを指定すると最適化に使われる","PKは強制され、重複した値は挿入できない","FKを定義すると参照整合性がチェックされる","制約を定義することはできない"],answer:[0],explain:"標準テーブルではNOT NULLのみ強制です。ハイブリッドテーブルではPK・FK・UNIQUEも強制されます。"},
+ {id:"b32",topic:"arch-model",q:"Data Vault 2.0の基本的な構成要素の組み合わせはどれか。",choices:["Hub、Link、Satellite","Fact、Dimension、Bridge","Bronze、Silver、Gold","Stage、Pipe、Stream"],answer:[0],explain:"Hubがビジネスキー、Linkがその関係、Satelliteが属性と履歴を持ちます。"},
+ {id:"b33",topic:"de-copy",q:"COPY INTOでロード性能を高めるために推奨されるファイルサイズ（圧縮後）はどれか。",choices:["100〜250MB程度","1〜10KB程度","5GB以上","ファイルサイズは性能に影響しない"],answer:[0],explain:"小さすぎるファイルはオーバーヘッドが増え、大きすぎるファイルは並列化しにくくなります。"},
+ {id:"b34",topic:"de-copy",q:"昨日COPY INTOでロードしたファイルを、同じテーブルにもう一度ロードしたい。正しい説明はどれか。",choices:["ロードメタデータは64日間保持されるため、そのままではスキップされる。FORCE = TRUEで再ロードできる","COPY INTOは常に全ファイルをロードし直す","一度ロードしたファイルは二度とロードできない","PURGE = TRUEを指定すると再ロードされる"],answer:[0],explain:"COPY INTOはロード履歴を64日間保持し、同じファイルの二重ロードを防ぎます。Snowpipeの履歴は14日間です。"},
+ {id:"b35",topic:"de-pipe",q:"Snowpipe Streamingの特徴として正しいものはどれか。",choices:["ステージ上のファイルを使わず、行単位で低レイテンシに取り込む","S3のイベント通知を受けてファイルをロードする","ユーザー管理のウェアハウスが必要","バッチで1日1回だけ取り込む"],answer:[0],explain:"Snowpipe Streamingはファイルを作らずに行を直接書き込みます。Kafkaコネクタでもこのモードを使えます。"},
+ {id:"b36",topic:"de-pipe",q:"Snowpipeのauto-ingestの仕組みとして正しいものはどれか。",choices:["クラウドストレージのイベント通知（例：S3 → SQS）をきっかけに、サーバーレスでファイルをロードする","ユーザーのウェアハウスで定期的にCOPY INTOを実行する","タスクが1分ごとにステージを確認する","ファイルを行単位でストリーミングする"],answer:[0],explain:"auto-ingestはイベント通知で新しいファイルを検知し、Snowflakeが管理する計算資源でロードします。"},
+ {id:"b37",topic:"de-stream",q:"標準ストリームのオフセットが進むのはいつか。",choices:["ストリームを読み取るDML（INSERT ... SELECTなど）のトランザクションがコミットされたとき","ストリームに対してSELECTを実行したとき","10分ごとに自動で","ストリームを作成したときだけ"],answer:[0],explain:"SELECTだけでは消費されません。DMLでストリームを読み、トランザクションがコミットされるとオフセットが進みます。"},
+ {id:"b38",topic:"de-task",q:"タスクグラフ（DAG）について正しい説明はどれか。",choices:["スケジュールを持つのはルートタスクだけで、子タスクはAFTERで先行タスクに依存させる","すべてのタスクがそれぞれ独自のスケジュールを持つ","子タスクは1階層までしか作れない","子タスクはルートタスクと別のアカウントで実行できる"],answer:[0],explain:"ルートタスクのスケジュールで全体が始まり、子タスクは先行タスクの完了後に実行されます。"},
+ {id:"b39",topic:"de-dt",q:"Dynamic Tableでデータの鮮度の目標を指定するパラメータはどれか。",choices:["TARGET_LAG","REFRESH_INTERVAL","DATA_RETENTION_TIME_IN_DAYS","MAX_DATA_EXTENSION_TIME_IN_DAYS"],answer:[0],explain:"TARGET_LAGで「元データからどれくらい遅れてよいか」を指定します。DOWNSTREAMを指定すると下流のテーブルに合わせます。"},
+ {id:"b40",topic:"de-views",q:"マテリアライズドビューの制約として正しいものはどれか。",choices:["参照できるのは単一のテーブルだけで、結合は使えない。Enterprise Edition以上が必要","複数テーブルの結合を自由に使える","Standard Editionで使える","保守のコストはかからない"],answer:[0],explain:"結合を含む変換を事前計算したい場合は、Dynamic Tableが選択肢になります。"},
+ {id:"b41",topic:"de-semi",q:"VARIANT列に入ったJSONの配列を、要素ごとに1行に展開する方法はどれか。",choices:["LATERAL FLATTEN","PARSE_JSON","OBJECT_CONSTRUCT","ARRAY_AGG"],answer:[0],explain:"FLATTENは配列やオブジェクトを行に展開するテーブル関数で、LATERALと組み合わせて使います。ARRAY_AGGは逆に行を配列にまとめます。"},
+ {id:"b42",topic:"de-unload",q:"アンロード結果を1つのファイルにまとめて出力したい。指定するオプションはどれか。",choices:["SINGLE = TRUE","PARTITION BY","FORCE = TRUE","PURGE = TRUE"],answer:[0],explain:"SINGLE = TRUEで1ファイルに出力します。ファイルサイズの上限はMAX_FILE_SIZEで調整します。"}
+];
+const NEW_TOPICS = [
+ {id:"b-what",d:"basic",t:"Snowflakeとは",why:"まずは、Snowflakeがどんなサービスで、何に使われるのかをつかみます。",pts:["クラウド上で動くデータプラットフォーム。サーバーの準備や細かなチューニングは基本的に不要（SaaS）","AWS・Microsoft Azure・Google Cloudのどれの上でも動く","データの保存（ストレージ）と処理（コンピュート）が分かれていて、それぞれ使った分だけ課金される","分析用のデータウェアハウスから、データの共有、アプリやAIまで、1つの基盤で扱える"],doc:D+"user-guide/intro-key-concepts"},
+ {id:"b-objects",d:"basic",t:"データベース・スキーマ・テーブル",why:"Snowflakeのデータが、どんな入れ物に入っているかを理解します。",pts:["データベース > スキーマ > テーブル・ビュー という階層。完全修飾名は「DB名.スキーマ名.テーブル名」","USE DATABASE / USE SCHEMA で作業する場所を決める","CREATE TABLEで表を作り、INSERTやSELECTで操作する。SQLは標準SQLとほぼ同じ","INFORMATION_SCHEMAでテーブルや列の一覧を確認できる"],doc:D+"sql-reference/ddl-database",try:"CREATE DATABASE learn_db;\nCREATE SCHEMA learn_db.raw;\nCREATE TABLE learn_db.raw.members (id INT, name STRING, joined DATE);\nINSERT INTO learn_db.raw.members VALUES (1, 'Sato', '2026-04-01');\nSELECT * FROM learn_db.raw.members;"},
+ {id:"b-stage",d:"basic",t:"ステージとファイル形式",why:"ファイルをロードする前に置いておく場所（ステージ）と、ファイルの読み方（ファイル形式）を学びます。",pts:["内部ステージは3種類：ユーザーステージ（@~）、テーブルステージ（@%テーブル名）、名前付きステージ（@ステージ名）","外部ステージは、Amazon S3・Azure Blob Storage・Google Cloud Storageの場所を指す","CREATE FILE FORMATで、CSVの区切り文字やヘッダー行、JSONなどの形式を定義する","LIST @ステージ名 でファイル一覧を、SELECT $1, $2 FROM @ステージ名 で中身を確認できる"],doc:D+"user-guide/data-load-local-file-system-create-stage",try:"CREATE STAGE learn_db.raw.my_stage;\nCREATE FILE FORMAT learn_db.raw.my_csv TYPE = CSV SKIP_HEADER = 1;\nLIST @learn_db.raw.my_stage;"}
+];
+const NEW_QUIZ = [
+ {id:"n01",topic:"b-what",q:"Snowflakeの料金の考え方として正しいものはどれか。",choices:["データの保存（ストレージ）と処理（ウェアハウスの稼働）が、それぞれ使った分だけ課金される","使った量に関係なく、毎月決まった金額だけがかかる","契約したサーバーの台数で課金される","実行したクエリの件数で課金される"],answer:[0],explain:"ストレージとコンピュートが分かれているため、それぞれ使った分だけ支払います。ウェアハウスを止めておけば、処理の費用はかかりません。"},
+ {id:"n03",topic:"b-objects",q:"テーブルを完全修飾名で正しく書いたものはどれか。",choices:["データベース名.スキーマ名.テーブル名","スキーマ名.データベース名.テーブル名","ウェアハウス名.テーブル名","アカウント名.テーブル名"],answer:[0],explain:"データベースの中にスキーマがあり、スキーマの中にテーブルがあります。ウェアハウスは計算資源で、データの入れ物ではありません。"},
+ {id:"n04",topic:"b-stage",q:"テーブルごとに自動で用意される内部ステージ（テーブルステージ）の参照方法はどれか。",choices:["@%テーブル名","@~","@テーブル名","$テーブル名"],answer:[0],explain:"@~ はユーザーステージ、@名前 は自分で作った名前付きステージです。"},
+ {id:"n05",topic:"arch-layers",q:"Snowflakeでストレージとコンピュートが分かれていることの利点として正しいものはどれか。",choices:["データ量と処理能力を別々に増減でき、処理しないときはコンピュートの費用を止められる","データを保存するだけでも常にウェアハウスの費用がかかる","1つのウェアハウスしか作れないので管理が簡単になる","データがウェアハウスごとにコピーされるので安全になる"],answer:[0],explain:"複数のウェアハウスが同じデータを共有して読めます。ウェアハウスごとにデータをコピーする必要はありません。"}
+];
+const WHY = {
+ "arch-layers":"Snowflakeの仕組みの土台です。ここを押さえると、料金や性能の話がすべてつながります。",
+ "perf-wh":"クエリを動かす「計算エンジン」です。サイズと料金の関係を知ると、無駄なコストを防げます。",
+ "de-copy":"ファイルからテーブルへデータを入れる、最も基本的な方法です。",
+ "de-semi":"JSONのように形が決まっていないデータも、SQLでそのまま扱えるのがSnowflakeの強みです。",
+ "de-schema":"ファイルから列の定義を自動で読み取れるので、テーブル作成の手間を減らせます。",
+ "de-pipe":"ファイルが届くたびに自動で取り込む、継続的なロードの方法です。",
+ "de-unload":"Snowflakeのデータを、ファイルとして外に出す方法です。",
+ "arch-dbdesign":"テーブルの種類による違いを知ると、データの守り方とコストを選べるようになります。",
+ "arch-tt":"間違って消したり更新したりしたデータを、元に戻せる仕組みです。",
+ "arch-clone":"データを、ストレージを増やさずに一瞬で複製できます。開発やテストで重宝します。",
+ "sec-rbac":"「誰が何をできるか」をロールで管理する、Snowflakeの権限の基本です。",
+ "sec-policy":"同じテーブルでも、見る人によって値や行を出し分けられます。",
+ "arch-share":"データをコピーせずに、他のアカウントへ安全に渡せる、Snowflakeの代表的な機能です。",
+ "perf-cache":"同じクエリを速く・安く返す仕組みです。どのキャッシュがいつ効くかを知っておきましょう。",
+ "perf-profile":"遅いクエリの原因を、画面で調べる方法です。",
+ "perf-mcw":"利用者が増えて待ちが発生したときに、自動で計算資源を増やす仕組みです。",
+ "perf-cluster":"大きなテーブルで、読むデータの量を減らして速くするための仕組みです。",
+ "perf-sos":"大きなテーブルから、少数の行を探すクエリを速くする機能です。",
+ "perf-monitor":"クレジットの使いすぎを防ぎ、利用状況を見える化する方法です。",
+ "de-stream":"テーブルの変更分だけを取り出す仕組みで、差分処理の基本になります。",
+ "de-task":"SQLを、決まった時間や順番で自動実行する仕組みです。",
+ "de-dt":"変換後のテーブルを宣言するだけで、自動で最新に保てる新しいパイプラインの作り方です。",
+ "de-views":"ビューの種類ごとの特徴と使い分けを学びます。",
+ "de-dev":"SQL以外の言語やアプリケーションから、Snowflakeを使う方法です。",
+ "sec-param":"設定値（パラメータ）が、どのレベルで決まるかを理解します。",
+ "sec-ownership":"オブジェクトの持ち主と、権限を渡せる人の関係を整理します。",
+ "sec-auth":"会社のIDでのログインや、プログラムからの安全な接続方法です。",
+ "sec-integ":"クラウドストレージに、パスワードを書かずに安全につなぐ方法です。",
+ "sec-net":"接続元のIPアドレスやネットワーク経路を制限する方法です。",
+ "sec-enc":"Snowflakeでデータがどう暗号化され、守られているかを学びます。",
+ "sec-tag":"たくさんのテーブルや列を、ラベルで分類して管理する方法です。",
+ "sec-edition":"エディションによって使える機能が変わります。必要な機能から選び方を考えます。",
+ "sec-org":"複数のアカウントをまとめて管理する方法と、アカウントの分け方を考えます。",
+ "arch-repl":"別のリージョンにデータを複製し、障害のときに切り替える仕組みです。",
+ "arch-market":"社外とデータをやり取りするための仕組みです。",
+ "arch-model":"分析しやすいテーブル構成（データモデル）の代表的な考え方です。",
+ "arch-lake":"オープンなファイル形式のデータを、Snowflakeと他のツールで共有する方法です。",
+ "arch-apps":"AI機能やアプリを、Snowflakeの中で動かす仕組みの全体像です。",
+ "perf-qas":"一部の重いクエリだけを、追加の計算資源で速くする機能です。"
+};
+const TRY = {
+ "perf-wh":"CREATE WAREHOUSE learn_wh\n  WAREHOUSE_SIZE = XSMALL\n  AUTO_SUSPEND = 60\n  AUTO_RESUME = TRUE;",
+ "de-copy":"COPY INTO learn_db.raw.members\n  FROM @learn_db.raw.my_stage\n  FILE_FORMAT = (FORMAT_NAME = 'learn_db.raw.my_csv');",
+ "de-semi":"SELECT f.value:name::STRING AS name\nFROM (SELECT PARSE_JSON('{\"members\":[{\"name\":\"Sato\"},{\"name\":\"Kato\"}]}') AS v),\n     LATERAL FLATTEN(input => v:members) f;",
+ "arch-tt":"-- 5分前時点のデータを参照（Time Travel）\nSELECT * FROM learn_db.raw.members AT(OFFSET => -60*5);\n-- 削除したテーブルを復元（UNDROP）\nDROP TABLE learn_db.raw.members;\nUNDROP TABLE learn_db.raw.members;",
+ "arch-clone":"CREATE DATABASE learn_dev CLONE learn_db;",
+ "sec-rbac":"CREATE ROLE analyst;\nGRANT USAGE ON DATABASE learn_db TO ROLE analyst;\nGRANT USAGE ON SCHEMA learn_db.raw TO ROLE analyst;\nGRANT SELECT ON ALL TABLES IN SCHEMA learn_db.raw TO ROLE analyst;\nGRANT ROLE analyst TO ROLE SYSADMIN;",
+ "perf-cache":"-- 同じクエリを再実行すると、2回目は結果キャッシュから返される\nSELECT O_ORDERSTATUS, COUNT(*)\nFROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.ORDERS\nGROUP BY O_ORDERSTATUS;",
+ "de-stream":"CREATE STREAM learn_db.raw.members_stream ON TABLE learn_db.raw.members;\nINSERT INTO learn_db.raw.members VALUES (2, 'Kato', '2026-05-01');\nSELECT * FROM learn_db.raw.members_stream;"
+};
+const STEPS = [
+ {t:"アーキテクチャ概要と基本オブジェクト",goal:"Snowflakeの仕組みと料金の考え方を説明でき、Webの画面でSQLを実行できるようになります。",ids:["b-what","arch-layers","b-objects","perf-wh"]},
+ {t:"データロードと半構造化データ処理",goal:"ファイルをSnowflakeに取り込み、JSONのようなデータもSQLで扱えるようになります。",ids:["b-stage","de-copy","de-semi","de-schema","de-pipe","de-unload"]},
+ {t:"データ保護・リカバリ・アクセス制御",goal:"誤操作からの復旧、環境の複製、権限の管理、データの共有ができるようになります。",ids:["arch-dbdesign","arch-tt","arch-clone","sec-rbac","sec-policy","arch-share"]},
+ {t:"クエリチューニングとコスト最適化",goal:"遅いクエリの原因を調べ、性能とコストのバランスを取れるようになります。",ids:["perf-cache","perf-profile","perf-mcw","perf-cluster","perf-sos","perf-monitor"]},
+ {t:"ELTパイプラインとアプリケーション開発",goal:"データの変換を自動化し、SQL以外の言語からもSnowflakeを使えるようになります。",ids:["de-stream","de-task","de-dt","de-views","de-dev"]},
+ {t:"セキュリティ設計とデータガバナンス",goal:"組織でSnowflakeを安全に運用するための設定を理解します。",ids:["sec-param","sec-ownership","sec-auth","sec-integ","sec-net","sec-enc","sec-tag","sec-edition"]},
+ {t:"エンタープライズアーキテクチャ設計",goal:"複数アカウント、災害対策、データモデル、レイクハウスまで、全体の設計を考えられるようになります。",ids:["sec-org","arch-repl","arch-market","arch-model","arch-lake","arch-apps","perf-qas"]}
+];
+
+/* ---------- assemble ---------- */
+const TOPIC = {};
+for(const t of ADV_TOPICS.concat(NEW_TOPICS)) TOPIC[t.id] = {...t, why: WHY[t.id] || t.why, try: TRY[t.id] || t.try || null};
+STEPS.forEach((s,i)=>{ s.n=i+1; s.ids=s.ids.filter(id=>TOPIC[id]); });
+const ORDER = STEPS.flatMap(s=>s.ids);
+const QUIZ = ADV_QUIZ.concat(NEW_QUIZ);
+const QUIZ_BY = {}; for(const q of QUIZ){ (QUIZ_BY[q.topic] ||= []).push(q); }
+const STATUS = ["未着手","学習中","完了"];
+
+/* ---------- state ---------- */
+const STORE_KEY = "snowflake-learning-path-v1";
+const state = {status:{}, hideDone:false, open:new Set(), answers:{}, storageOk:true};
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    const v = raw ? JSON.parse(raw) : null;
+    if(v && typeof v==="object" && v.status && typeof v.status==="object"){
+      for(const [k,n] of Object.entries(v.status)) if(TOPIC[k] && (n===1||n===2)) state.status[k]=n;
+      state.hideDone = v.hideDone===true;
+    }
+    localStorage.setItem(STORE_KEY, JSON.stringify({v:1,status:state.status,hideDone:state.hideDone}));
+  }catch(e){ state.storageOk=false; }
+}
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({v:1,status:state.status,hideDone:state.hideDone})); }
+  catch(e){ state.storageOk=false; }
+}
+const st = id => state.status[id] || 0;
+
+/* ---------- helpers ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+function h(tag,attrs,...kids){
+  const el=document.createElement(tag);
+  if(attrs) for(const [k,v] of Object.entries(attrs)){
+    if(v==null||v===false) continue;
+    if(k==="class") el.className=v;
+    else if(k==="style") el.style.cssText=v;
+    else if(k.startsWith("on")) el.addEventListener(k.slice(2),v);
+    else el.setAttribute(k,v===true?"":v);
+  }
+  for(const c of kids.flat(Infinity)){ if(c==null||c===false) continue; el.append(c instanceof Node?c:String(c)); }
+  return el;
+}
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),2400); }
+function copyText(text, pre){
+  const fallback=()=>{ const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("選択しました。コピーしてください"); };
+  try{ navigator.clipboard.writeText(text).then(()=>toast("SQLをコピーしました"), fallback); }catch(e){ fallback(); }
+}
+function goTo(id){
+  state.open.add(id);
+  const el=document.getElementById("t-"+id);
+  if(el){ el.replaceWith(card(TOPIC[id])); document.getElementById("t-"+id).scrollIntoView({behavior:"smooth",block:"start"}); }
+}
+
+/* ---------- actions ---------- */
+function setStatus(id,n){
+  if(st(id)===n) return;
+  if(n===0) delete state.status[id]; else state.status[id]=n;
+  save();
+  if(n===2){
+    const s=STEPS.find(s=>s.ids.includes(id));
+    toast(s.ids.every(x=>st(x)===2) ? `STEP ${s.n} をすべて完了しました` : "「"+TOPIC[id].t+"」を完了にしました");
+  }
+  const el=document.getElementById("t-"+id);
+  if(el && state.hideDone && n===2) renderSteps(); else if(el) el.replaceWith(card(TOPIC[id]));
+  renderSummary(); renderStepHeads();
+}
+
+/* ---------- render ---------- */
+function renderSummary(){
+  const all=ORDER.length, done=ORDER.filter(id=>st(id)===2).length, doing=ORDER.filter(id=>st(id)===1).length;
+  $("#doneCount").textContent=done; $("#allCount").textContent=all;
+  $("#barDone").style.width=(done/all*100)+"%"; $("#barDoing").style.width=(doing/all*100)+"%";
+  $("#lgDone").textContent=done; $("#lgDoing").textContent=doing; $("#lgTodo").textContent=all-done-doing;
+  const nextId = ORDER.find(id=>st(id)===1) || ORDER.find(id=>st(id)===0);
+  const box=$("#next"); box.replaceChildren();
+  if(nextId){
+    const t=TOPIC[nextId]; const s=STEPS.find(s=>s.ids.includes(nextId));
+    box.append(h("div",{class:"label"},st(nextId)===1?"学習中のトピック":"次に学ぶトピック"),
+      h("div",{class:"small muted"},`STEP ${s.n} · ${s.t}`),
+      h("div",{class:"tt"},t.t),
+      h("p",{class:"small"},t.why),
+      h("div",{class:"row",style:"margin-top:4px"},
+        h("button",{class:"btn primary",type:"button",onclick:()=>goTo(nextId)},"内容を見る"),
+        st(nextId)===0?h("button",{class:"btn",type:"button",onclick:()=>{ setStatus(nextId,1); }},"学習中にする"):null));
+  } else {
+    box.append(h("div",{class:"label"},"すべて完了"),h("div",{class:"tt"},"全トピックを完了しました"),h("p",{class:"small"},"ページ下の「このパスを終えたら」から、次の目標を選びましょう。"));
+  }
+}
+function renderStepHeads(){
+  const rail=$("#rail"); rail.replaceChildren(...STEPS.map(s=>{
+    const d=s.ids.filter(id=>st(id)===2).length; const full=d===s.ids.length;
+    return h("a",{href:"#step-"+s.n,class:full?"done":null},
+      h("span",{class:"sn"},`STEP ${s.n}${full?" ✓":""}`),
+      h("span",{class:"st"},s.t),
+      h("span",{class:"small muted num"},d+" / "+s.ids.length),
+      h("span",{class:"mbar"},h("i",{style:`width:${d/s.ids.length*100}%`})));
+  }));
+  for(const s of STEPS){
+    const sec=document.getElementById("step-"+s.n); if(!sec) continue;
+    const d=s.ids.filter(id=>st(id)===2).length;
+    sec.classList.toggle("complete", d===s.ids.length);
+    const p=sec.querySelector("[data-prog]"); if(p) p.textContent=`${d} / ${s.ids.length} 完了`;
+  }
+}
+function quizBlock(q){
+  const a=state.answers[q.id]||{sel:[],done:false}; const multi=q.answer.length>1;
+  const rerender=()=>{ const old=document.getElementById("q-"+q.id); if(old) old.replaceWith(quizBlock(q)); };
+  const check=()=>{ a.done=true; state.answers[q.id]=a; rerender(); };
+  const box=h("div",{class:"q",id:"q-"+q.id},
+    h("div",{class:"qt"},q.q),
+    q.choices.map((c,i)=>{
+      let cls="choice"; if(a.done){ if(q.answer.includes(i)) cls+=" ok"; else if(a.sel.includes(i)) cls+=" ng"; }
+      return h("button",{type:"button",class:cls,"aria-pressed":String(a.sel.includes(i)),disabled:a.done||null,onclick:()=>{
+        if(multi){ a.sel=a.sel.includes(i)?a.sel.filter(x=>x!==i):a.sel.concat(i); state.answers[q.id]=a; rerender(); }
+        else { a.sel=[i]; check(); }
+      }},h("span",{class:"k"},"ABCD"[i]),h("span",null,c));
+    }));
+  if(multi && !a.done) box.append(h("div",null,h("button",{class:"btn",type:"button",disabled:a.sel.length!==q.answer.length||null,onclick:check},`答え合わせ（${a.sel.length}/${q.answer.length}）`)));
+  if(a.done){
+    const ok=q.answer.length===a.sel.length && q.answer.every(x=>a.sel.includes(x));
+    box.append(h("div",{class:"verdict"},h("b",{class:ok?"ok":"ng"},ok?"正解":"不正解 — 正解は "+q.answer.map(x=>"ABCD"[x]).join("・")),h("p",{style:"margin-top:4px"},q.explain)),
+      h("div",null,h("button",{class:"btn",type:"button",onclick:()=>{ delete state.answers[q.id]; rerender(); }},"もう一度解く")));
+  }
+  return box;
+}
+function card(t){
+  const c=CAT[t.d]; const s=st(t.id); const qs=QUIZ_BY[t.id]||[];
+  const det=h("details",{open:state.open.has(t.id)||null,ontoggle:e=>{ if(e.target.open) state.open.add(t.id); else state.open.delete(t.id); }},
+    h("summary",null,"内容を見る"),
+    h("p",{class:"why"},t.why),
+    h("ul",null,t.pts.map(p=>h("li",null,p))),
+    h("div",{class:"row",style:"margin-top:10px"},h("a",{class:"btn",href:t.doc,target:"_blank",rel:"noopener"},"公式ドキュメントを開く")),
+    t.try ? h("div",{class:"sub"},h("div",{class:"label"},"参考SQL"),(()=>{ const pre=h("pre",null,t.try); return h("div",{class:"code"},pre,h("button",{type:"button",onclick:()=>copyText(t.try,pre)},"コピー")); })()) : null,
+    qs.length ? h("div",{class:"sub"},h("div",{class:"label"},`確認問題（${qs.length}問）`),qs.map(quizBlock)) : null);
+  return h("article",{class:"topic st"+s,id:"t-"+t.id,style:"--dc:"+c.color},
+    h("div",{class:"head"},
+      h("div",{style:"min-width:0"},h("div",{class:"tt"},t.t),h("div",{class:"row small muted",style:"gap:6px;margin-top:2px"},h("span",{class:"dot",style:"background:"+c.color}),c.name)),
+      h("div",{class:"levels",role:"group","aria-label":"進み具合"},STATUS.map((name,i)=>h("button",{type:"button","aria-pressed":String(s===i),onclick:()=>setStatus(t.id,i)},name)))),
+    det);
+}
+function renderSteps(){
+  const main=$("#steps"); main.replaceChildren(...STEPS.map(s=>{
+    const ids=s.ids.filter(id=>!(state.hideDone && st(id)===2));
+    return h("section",{class:"step",id:"step-"+s.n,"aria-label":`STEP ${s.n} ${s.t}`},
+      h("div",{class:"badge"},String(s.n)),
+      h("div",{style:"min-width:0"},
+        h("div",{class:"shead"},h("div",{class:"label"},"STEP "+s.n),h("h2",null,s.t),h("p",{class:"goal small muted"},s.goal),h("span",{class:"small num","data-prog":""},"")),
+        h("div",{class:"cards"}, ids.length ? ids.map(id=>card(TOPIC[id])) : h("div",{class:"empty"},"このステップのトピックはすべて完了しています。"))));
+  }));
+  renderStepHeads();
+}
+
+/* ---------- boot ---------- */
+load();
+$("#hideDone").checked=state.hideDone;
+$("#hideDone").addEventListener("change",e=>{ state.hideDone=e.target.checked; save(); renderSteps(); });
+renderSummary(); renderSteps();
+</script>
+</body>
+</html>
